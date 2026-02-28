@@ -1,0 +1,7 @@
+{
+  "/interview/page": "app/interview/page.js",
+  "/api/sessions/route": "app/api/sessions/route.js",
+  "/live-interview/page": "app/live-interview/page.js",
+  "/pricing/page": "app/pricing/page.js",
+  "/page": "app/page.js"
+}
