@@ -2,16 +2,50 @@ import Link from "next/link";
 
 const SESSION_PRICE_DISPLAY = "$9";
 
+const INCLUDED_FEATURES = [
+  "Role-specific interview prompts",
+  "Adaptive follow-up questions",
+  "Behavioral and technical mix",
+  "Written feedback with improvement cues",
+  "Session persistence in your account",
+  "Replay setup from previous sessions"
+];
+
+const PREP_CHECKLIST = [
+  "Set your target role and level before you begin.",
+  "Keep one real project story ready in STAR format.",
+  "Answer out loud first, then tighten your written summary.",
+  "Repeat the same prompt after feedback to compare clarity."
+];
+
+const PRICING_FAQ = [
+  {
+    question: "Do I need a subscription to start?",
+    answer:
+      "No. You can start with individual sessions and only pay when you need another round."
+  },
+  {
+    question: "Can I practice multiple roles?",
+    answer:
+      "Yes. Switch role and level any time, then use session history to review how your answers evolve."
+  },
+  {
+    question: "Is this production payment-ready?",
+    answer:
+      "The UI is ready, but you still need to connect your payment provider and verify completed payments on your backend."
+  }
+];
+
 export default function PricingPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-8 animate-fade-in-up">
+    <div className="mx-auto max-w-4xl space-y-8 animate-fade-in-up">
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight text-slate-50">
           Simple pricing for focused practice
         </h1>
         <p className="max-w-xl text-sm text-slate-300">
           Pay per mock interview session. Each session includes a tailored question set,
-          live AI follow‑ups, and structured feedback you can export.
+          live AI follow-ups, and structured feedback you can export.
         </p>
       </div>
 
@@ -20,9 +54,7 @@ export default function PricingPage() {
           <div className="space-y-4">
             <h2 className="text-lg font-semibold text-slate-50">Single session</h2>
             <p className="flex items-baseline gap-1">
-              <span className="text-3xl font-semibold text-slate-50">
-                {SESSION_PRICE_DISPLAY}
-              </span>
+              <span className="text-3xl font-semibold text-slate-50">{SESSION_PRICE_DISPLAY}</span>
               <span className="text-xs text-slate-400">per interview</span>
             </p>
             <ul className="space-y-2 text-sm text-slate-300">
@@ -68,6 +100,45 @@ export default function PricingPage() {
         </div>
       </div>
 
+      <section className="card space-y-4">
+        <h2 className="text-lg font-semibold text-slate-50">Included in every paid session</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {INCLUDED_FEATURES.map((feature) => (
+            <div
+              key={feature}
+              className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm text-slate-200"
+            >
+              {feature}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div className="card space-y-3">
+          <h2 className="text-lg font-semibold text-slate-50">Before you start</h2>
+          <ul className="space-y-2 text-sm text-slate-300">
+            {PREP_CHECKLIST.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card space-y-3">
+          <h2 className="text-lg font-semibold text-slate-50">Pricing FAQ</h2>
+          <div className="space-y-3">
+            {PRICING_FAQ.map((item) => (
+              <div key={item.question} className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+                <p className="text-sm font-medium text-slate-100">{item.question}</p>
+                <p className="mt-1 text-xs text-slate-400 sm:text-sm">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <p className="text-xs text-slate-500">
         To go live with payments in India, integrate a local provider (for example
         Razorpay in test mode) and, on successful payment, create or update an interview
@@ -78,9 +149,8 @@ export default function PricingPage() {
         href="/"
         className="inline-flex text-xs font-medium text-slate-300 hover:text-indigo-300"
       >
-        ← Back to home
+        Back to home
       </Link>
     </div>
   );
 }
-

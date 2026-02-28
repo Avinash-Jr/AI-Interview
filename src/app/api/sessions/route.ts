@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createSession, getSession, listSessions } from "@/lib/db/sessions";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const MAX_FIELD_LENGTH = 80;
 const MAX_SESSIONS_PER_PAGE = 50;
 
@@ -48,7 +51,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { searchParams } = new URL(req.url);
+    const { searchParams } = req.nextUrl;
     const sessionId = searchParams.get("id");
     if (sessionId) {
       const session = await getSession(sessionId, userId);

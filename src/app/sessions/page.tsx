@@ -3,6 +3,9 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { listSessions } from "@/lib/db/sessions";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 function formatSessionDate(value: Date) {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
