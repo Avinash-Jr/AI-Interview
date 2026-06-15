@@ -2,12 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { ReactNode } from "react";
 import Link from "next/link";
-import {
-  ClerkProvider,
-  SignedIn,
-  SignedOut,
-  UserButton
-} from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
+import { AuthNav, SessionsNavLink } from "@/components/AuthNav";
 import { StarfieldBackground } from "@/components/StarfieldBackground";
 
 export const metadata: Metadata = {
@@ -65,48 +61,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 >
                   Live interview
                 </Link>
-                {clerkEnabled && (
-                  <SignedIn>
-                    <Link
-                      href="/sessions"
-                      className="hidden text-xs font-medium hover:text-indigo-300 sm:inline"
-                    >
-                      Sessions
-                    </Link>
-                  </SignedIn>
-                )}
+                <SessionsNavLink clerkEnabled={clerkEnabled} />
               </div>
               <div className="flex items-center gap-2">
-                {clerkEnabled ? (
-                  <>
-                    <SignedOut>
-                      <Link
-                        href="/login"
-                        className="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-slate-700 hover:bg-slate-800/70 sm:text-sm"
-                      >
-                        Log in
-                      </Link>
-                      <Link href="/signup" className="btn-primary text-xs sm:text-sm">
-                        Sign up
-                      </Link>
-                    </SignedOut>
-                    <SignedIn>
-                      <UserButton afterSignOutUrl="/" />
-                    </SignedIn>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/login"
-                      className="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-slate-700 hover:bg-slate-800/70 sm:text-sm"
-                    >
-                      Log in
-                    </Link>
-                    <Link href="/signup" className="btn-primary text-xs sm:text-sm">
-                      Sign up
-                    </Link>
-                  </>
-                )}
+                <AuthNav clerkEnabled={clerkEnabled} />
               </div>
             </nav>
           </header>

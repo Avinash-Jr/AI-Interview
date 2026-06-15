@@ -1,8 +1,8 @@
 {
-  "/pricing/page": "app/pricing/page.js",
+  "/login/[[...rest]]/page": "app/login/[[...rest]]/page.js",
   "/page": "app/page.js",
   "/interview/page": "app/interview/page.js",
-  "/api/sessions/route": "app/api/sessions/route.js",
   "/live-interview/page": "app/live-interview/page.js",
-  "/demo/page": "app/demo/page.js"
+  "/sessions/page": "app/sessions/page.js",
+  "/api/sessions/route": "app/api/sessions/route.js"
 }

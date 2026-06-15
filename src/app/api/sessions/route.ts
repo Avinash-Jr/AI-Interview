@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@clerk/nextjs/server";
+import { verifyToken } from "@clerk/nextjs/server";
 import { createSession, getSession, listSessions } from "@/lib/db/sessions";
 
 export const dynamic = "force-dynamic";
@@ -44,9 +44,38 @@ function toPublicSession(session: {
   };
 }
 
+function getBearerToken(req: NextRequest) {
+  const authorization = req.headers.get("authorization");
+  if (!authorization) {
+    return null;
+  }
+
+  const [scheme, token] = authorization.split(" ");
+  if (scheme?.toLowerCase() !== "bearer" || !token) {
+    return null;
+  }
+
+  return token;
+}
+
+async function getUserId(req: NextRequest) {
+  const token = getBearerToken(req);
+  if (!token) {
+    return null;
+  }
+
+  const secretKey = process.env.CLERK_SECRET_KEY;
+  if (!secretKey) {
+    throw new Error("Missing CLERK_SECRET_KEY");
+  }
+
+  const payload = await verifyToken(token, { secretKey });
+  return typeof payload.sub === "string" ? payload.sub : null;
+}
+
 export async function GET(req: NextRequest) {
   try {
-    const { userId } = auth();
+    const userId = await getUserId(req);
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -71,6 +100,10 @@ export async function GET(req: NextRequest) {
       sessions: sessions.map((session) => toPublicSession(session))
     });
   } catch (err) {
+    if (typeof err === "object" && err !== null && "reason" in err) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     console.error("Error loading interview sessions", err);
     return NextResponse.json(
       { error: "Unable to load interview sessions" },
@@ -81,7 +114,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { userId } = auth();
+    const userId = await getUserId(req);
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -96,6 +129,10 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(toPublicSession(session), { status: 201 });
   } catch (err) {
+    if (typeof err === "object" && err !== null && "reason" in err) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     if (typeof err === "object" && err !== null && "code" in err && err.code === "P2002") {
       return NextResponse.json(
         { error: "This payment session is already linked to an interview." },

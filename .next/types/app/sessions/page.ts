@@ -1,8 +1,8 @@
-// File: C:\Users\avijr\Desktop\PROJECTS\AI-Interview\src\app\demo\page.tsx
-import * as entry from '../../../../src/app/demo/page.js'
+// File: C:\Users\avijr\Desktop\PROJECTS\AI-Interview\src\app\sessions\page.tsx
+import * as entry from '../../../../src/app/sessions/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../src/app/demo/page.js')
+type TEntry = typeof import('../../../../src/app/sessions/page.js')
 
 // Check that the entry is a valid entry
 checkFields<Diff<{

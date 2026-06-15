@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 
 type Turn = {
@@ -20,6 +21,7 @@ function normalizeQueryValue(value: string | null, fallback: string) {
 }
 
 export default function InterviewPage() {
+  const { getToken, isLoaded, isSignedIn } = useAuth();
   const [turns, setTurns] = useState<Turn[]>([
     { from: "system", content: "Session started. This is a sample flow." },
     { from: "ai", content: INITIAL_QUESTION }
@@ -31,10 +33,23 @@ export default function InterviewPage() {
   const [context, setContext] = useState({ role: "software-engineer", level: "mid" });
 
   useEffect(() => {
+    if (!isLoaded) {
+      return;
+    }
+
     let cancelled = false;
 
     async function createInterviewSession() {
       try {
+        if (!isSignedIn) {
+          throw new Error("Sign in required to save sessions.");
+        }
+
+        const token = await getToken();
+        if (!token) {
+          throw new Error("Unable to read your sign-in token.");
+        }
+
         const params =
           typeof window !== "undefined"
             ? new URLSearchParams(window.location.search)
@@ -49,7 +64,10 @@ export default function InterviewPage() {
 
         const res = await fetch("/api/sessions", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+          },
           body: JSON.stringify({
             role,
             level,
@@ -78,7 +96,7 @@ export default function InterviewPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [getToken, isLoaded, isSignedIn]);
 
   function addTurn(newTurn: Turn) {
     setTurns((t) => [...t, newTurn]);
